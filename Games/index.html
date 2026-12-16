@@ -257,10 +257,7 @@ function moveStar() {
 
     star.style.top = starPosition + "px";
 
- if (
-    star.getBoundingClientRect().bottom >=
-    player.getBoundingClientRect().top
-) {
+ if (starPosition >= 250) {
 
   if (
     star.getBoundingClientRect().left <
