@@ -253,7 +253,13 @@ missSound.play();
 
     starPosition = 0;
        changeCharacter();
-    let randomPosition = Math.floor(Math.random() * 460);
+   let gameWidth = document.getElementById("gameArea").clientWidth;
+
+let characterWidth = star.offsetWidth;
+
+let randomPosition = Math.floor(
+    Math.random() * (gameWidth - characterWidth)
+);
 
 star.style.left = randomPosition + "px";
 }
