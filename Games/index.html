@@ -146,6 +146,22 @@ height: 400px;
     cursor: pointer;
     touch-action: none;
 }
+        #startButton {
+    background-color: #00c853;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    padding: 15px 30px;
+    margin: 15px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+#startButton:hover {
+    background-color: #00e676;
+    transform: scale(1.05);
+}
 </style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -176,6 +192,21 @@ height: 400px;
     <button id="leftButton">⬅️ LEFT</button>
     <button id="rightButton">RIGHT ➡️</button>
 </div>
+    <div id="characterSelection">
+    <h2>🎸 Choose Your Rock Star!</h2>
+
+    <select id="selectedCharacter">
+        <option value="cesar.png">Cesar - Keyboard</option>
+        <option value="miguel.png">Miguel - Drums</option>
+        <option value="mario.png">Mario - Vocals</option>
+        <option value="ali.png">Ali - Bass</option>
+        <option value="rigo.png">Rigo - Guitar</option>
+        <option value="masterfer.png">Master Fer - Lead Guitar</option>
+    </select>
+</div>
+    <button id="startButton">
+    🎮 START GAME
+</button>
     <div id="gameArea">
   <img id="star" src="characters/mario.png" alt="Mario">
 
@@ -195,6 +226,12 @@ const groupies = [
 let randomGroupie = Math.floor(Math.random() * groupies.length);
 
 player.src = "characters/" + groupies[randomGroupie];
+    const characterSelector =
+    document.getElementById("selectedCharacter");
+
+characterSelector.addEventListener("change", function() {
+    player.src = "characters/" + characterSelector.value;
+});
     const star = document.getElementById("star");
 const bandMembers = [
     "groupie_blonde.png",
@@ -220,14 +257,20 @@ function moveStar() {
 
     star.style.top = starPosition + "px";
 
-   if (starPosition >= 250) {
+ if (
+    star.getBoundingClientRect().bottom >=
+    player.getBoundingClientRect().top
+) {
 
-   if (Math.abs(star.offsetLeft - position) < 40) {
+  if (
+    star.getBoundingClientRect().left <
+        player.getBoundingClientRect().right &&
+    star.getBoundingClientRect().right >
+        player.getBoundingClientRect().left
+) {
     score = score + 10;
     scoreDisplay.textContent = score;
-       let newGroupie = Math.floor(Math.random() * groupies.length);
-
-player.src = "characters/" + groupies[newGroupie];
+      
     const sound = new Audio(
     "https://actions.google.com/sounds/v1/cartoon/metal_twang.ogg"
     
@@ -265,7 +308,21 @@ star.style.left = randomPosition + "px";
 }
 }
 
-const gameTimer = setInterval(moveStar, 50);
+let gameTimer = null;
+
+document.getElementById("startButton").addEventListener("click", function() {
+
+    if (gameTimer !== null) {
+        return;
+    }
+
+    gameTimer = setInterval(moveStar, 50);
+
+    document.getElementById("startButton").style.display = "none";
+
+    document.getElementById("selectedCharacter").disabled = true;
+
+});
 
     let position = 225;
 
