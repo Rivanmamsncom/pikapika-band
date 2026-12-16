@@ -176,11 +176,11 @@ const livesDisplay = document.getElementById("lives");
 let starPosition = 0;
 
 function moveStar() {
-    starPosition = starPosition + 20 + (score / 50);
+    starPosition = starPosition + 15 + (score / 50);
 
     star.style.top = starPosition + "px";
 
-   if (starPosition >= 340) {
+   if (starPosition >= 250) {
 
    if (Math.abs(star.offsetLeft - position) < 40) {
     score = score + 10;
