@@ -37,10 +37,12 @@
     position: absolute;
     bottom: 10px;
     left: 225px;
-    font-size: 45px;
 
-    filter: drop-shadow(0 0 10px orange);
+    width: 50px;
+    height: 70px;
+    object-fit: contain;
 
+    filter: drop-shadow(0 0 10px hotpink);
     transition: left 0.08s linear;
 }
 #star {
@@ -137,10 +139,20 @@
     <div id="gameArea">
   <img id="star" src="characters/mario.png" alt="Mario">
 
-    <div id="player">🧺</div>
+<img id="player" src="characters/groupie_blonde.png" alt="Groupie">
 </div>
 <script>
     const player = document.getElementById("player");
+    const groupies = [
+    "groupie_blonde.png",
+    "groupie_brunette.png",
+    "groupie_pink.png",
+    "groupie_redhead.png"
+];
+
+let randomGroupie = Math.floor(Math.random() * groupies.length);
+
+player.src = "characters/" + groupies[randomGroupie];
     const star = document.getElementById("star");
     const bandMembers = [
     "cesar.png",
@@ -173,6 +185,9 @@ function moveStar() {
    if (Math.abs(star.offsetLeft - position) < 40) {
     score = score + 10;
     scoreDisplay.textContent = score;
+       let newGroupie = Math.floor(Math.random() * groupies.length);
+
+player.src = "characters/" + groupies[newGroupie];
     const sound = new Audio(
     "https://actions.google.com/sounds/v1/cartoon/metal_twang.ogg"
     
