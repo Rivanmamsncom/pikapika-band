@@ -112,6 +112,21 @@
     background-color: gold;
     color: black;
 } 
+        @keyframes catchAnimation {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+.caught {
+    animation: catchAnimation 0.3s ease-out forwards;
+}
 </style>
 </head>
 <body>
