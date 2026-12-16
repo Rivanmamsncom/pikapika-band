@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Catch the Stars</title>
+    <style>
+    body {
+        background-color: #101830;
+        color: white;
+        text-align: center;
+        font-family: Arial, sans-serif;
+    }
+
+    h1 {
+        color: gold;
+    }
+  #gameArea {
+    width: 500px;
+    height: 400px;
+
+    background: linear-gradient(
+        to bottom,
+        #050a20,
+        #172b60,
+        #3657a0
+    );
+
+    border: 3px solid gold;
+    border-radius: 20px;
+
+    margin: 20px auto;
+    position: relative;
+    overflow: hidden;
+
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+}
+#player {
+    position: absolute;
+    bottom: 10px;
+    left: 225px;
+    font-size: 45px;
+
+    filter: drop-shadow(0 0 10px orange);
+
+    transition: left 0.08s linear;
+}
+#star {
+    position: absolute;
+    top: 0px;
+    left: 230px;
+    font-size: 30px;
+
+    filter: drop-shadow(0 0 10px gold);
+    animation: starGlow 1s infinite alternate;
+}
+
+@keyframes starGlow {
+    from {
+        filter: drop-shadow(0 0 5px gold);
+    }
+
+    to {
+        filter: drop-shadow(0 0 20px yellow);
+    }
+}
+#restartButton {
+    background-color: gold;
+    color: #101830;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#restartButton:hover {
+    background-color: orange;
+}
+#scoreboard {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    width: 450px;
+    max-width: 90%;
+    margin: 20px auto;
+    padding: 15px;
+
+    background-color: #263d70;
+    border: 2px solid gold;
+    border-radius: 15px;
+
+    font-size: 22px;
+    font-weight: bold;
+
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+</style>
+</head>
+<body>
+
+    <h1>Catch the Stars!</h1>
+   <p>🌟 Catch the falling stars! 🌟</p>
+<p>Use the LEFT and RIGHT arrow keys to move your basket.</p>
+<p>Catch stars to earn points. Don't miss three!</p>
+ <div id="scoreboard">
+    <span>⭐ Score: <span id="score">0</span></span>
+    <span>❤️ Lives: <span id="lives">3</span></span>
+</div>
+    <h2 id="gameOver" style="display: none; color: red;">
+    GAME OVER!
+</h2>
+<button id="restartButton"
+     style="display: none;"
+        onclick="location.reload()">
+    Play Again
+</button>
+    <div id="gameArea">
+    <div id="star">⭐</div>
+    <div id="player">🧺</div>
+</div>
+<script>
+    const player = document.getElementById("player");
+    const star = document.getElementById("star");
+    const scoreDisplay = document.getElementById("score");
+
+let score = 0;
+let lives = 3;
+const livesDisplay = document.getElementById("lives");
+let starPosition = 0;
+
+function moveStar() {
+    starPosition = starPosition + 20 + (score / 50);
+
+    star.style.top = starPosition + "px";
+
+   if (starPosition >= 340) {
+
+   if (Math.abs(star.offsetLeft - position) < 40) {
+    score = score + 10;
+    scoreDisplay.textContent = score;
+    const sound = new Audio(
+    "https://actions.google.com/sounds/v1/cartoon/metal_twang.ogg"
+    
+   
+);
+sound.play();
+} else {
+    lives = lives - 1;
+    livesDisplay.textContent = lives;
+    const missSound = new Audio(
+    "https://actions.google.com/sounds/v1/cartoon/cartoon_boing.ogg"
+);
+missSound.play();
+    if (lives === 0) {
+    clearInterval(gameTimer);
+    document.getElementById("gameOver").textContent =
+    "GAME OVER! Final Score: " + score;
+    document.getElementById("gameOver").style.display = "block";
+    document.getElementById("restartButton").style.display = "inline-block";
+
+}
+}
+
+    starPosition = 0;
+    let randomPosition = Math.floor(Math.random() * 460);
+
+star.style.left = randomPosition + "px";
+}
+}
+
+const gameTimer = setInterval(moveStar, 100);
+
+    let position = 225;
+
+    document.addEventListener("keydown", function(event) {
+
+        if (event.key === "ArrowLeft") {
+            position = position - 20;
+        }
+
+        if (event.key === "ArrowRight") {
+            position = position + 20;
+        }
+if (position < 0) {
+    position = 0;
+}
+
+if (position > 450) {
+    position = 450;
+}
+        player.style.left = position + "px";
+
+    });
+</script>
+
+</body>
+</html>
