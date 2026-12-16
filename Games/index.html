@@ -216,7 +216,7 @@ const livesDisplay = document.getElementById("lives");
 let starPosition = 0;
 
 function moveStar() {
-    starPosition = starPosition + 15 + (score / 50);
+    starPosition = starPosition + 10 + (score / 50);
 
     star.style.top = starPosition + "px";
 
@@ -265,7 +265,7 @@ star.style.left = randomPosition + "px";
 }
 }
 
-const gameTimer = setInterval(moveStar, 100);
+const gameTimer = setInterval(moveStar, 50);
 
     let position = 225;
 
