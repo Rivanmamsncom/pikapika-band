@@ -47,11 +47,11 @@
     position: absolute;
     top: 0px;
     left: 230px;
-    font-size: 30px;
-
-    filter: drop-shadow(0 0 10px gold);
-    animation: starGlow 1s infinite alternate;
+    width: 65px;
+    height: 90px;
+    object-fit: contain;
 }
+
 
 @keyframes starGlow {
     from {
@@ -135,7 +135,8 @@
     Play Again
 </button>
     <div id="gameArea">
-    <div id="star">⭐</div>
+  <img id="star" src="characters/mario.png" alt="Mario">
+
     <div id="player">🧺</div>
 </div>
 <script>
