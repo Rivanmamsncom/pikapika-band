@@ -183,24 +183,24 @@ height: 400px;
 </div>
 <script>
     const player = document.getElementById("player");
-    const groupies = [
-    "groupie_blonde.png",
-    "groupie_brunette.png",
-    "groupie_pink.png",
-    "groupie_redhead.png"
-];
-
-let randomGroupie = Math.floor(Math.random() * groupies.length);
-
-player.src = "characters/" + groupies[randomGroupie];
-    const star = document.getElementById("star");
-    const bandMembers = [
+const groupies = [
     "cesar.png",
     "miguel.png",
     "mario.png",
     "ali.png",
     "rigo.png",
     "masterfer.png"
+];
+
+let randomGroupie = Math.floor(Math.random() * groupies.length);
+
+player.src = "characters/" + groupies[randomGroupie];
+    const star = document.getElementById("star");
+const bandMembers = [
+    "groupie_blonde.png",
+    "groupie_brunette.png",
+    "groupie_pink.png",
+    "groupie_redhead.png"
 ];
 
 function changeCharacter() {
